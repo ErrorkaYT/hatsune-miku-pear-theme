@@ -30,7 +30,36 @@
 
 > ⚠️ Локальный путь `file:///...` **не работает** — YouTube Music загружается
 > с `music.youtube.com` и CSP-политика блокирует локальные файлы.
-> В блоке есть готовая команда PowerShell для генерации base64.
+> В блоке есть готовая PowerShell-команда, которая сама конвертирует
+> картинку и сама подставляет её в CSS (см. «Как поставить фон» ниже).
+
+## Как поставить фон
+
+**Вариант A — по ссылке (проще всего):**
+1. Раскомментируй блок «Вариант A» (убери `/*` в начале и `*/` в конце)
+2. Замени адрес в `url("...")` на свою картинку, которая открывается по `https://`
+3. Перезапусти Pear Desktop
+
+**Вариант B — base64 из локального файла (работает офлайн):**
+1. Раскомментируй блок «Вариант B»
+2. В PowerShell выполни (подставь путь к своей картинке):
+
+```powershell
+$k = Get-ChildItem "C:\Users\<ты>\Pictures\miku.jpg"   # путь к картинке
+$b = [Convert]::ToBase64String([IO.File]::ReadAllBytes($k.FullName))
+$ext = $k.Extension.TrimStart('.'); if ($ext -eq 'jpg') { $ext = 'jpeg' }
+$f = "<путь до miku-theme.css>"                        # путь к css-файлу темы
+$c = [IO.File]::ReadAllText($f)
+$c = $c -replace 'CHANGEME', $b
+$c = $c -replace [regex]::Escape("image/$($k.Extension.TrimStart('.'))"), "image/$ext"
+[IO.File]::WriteAllText($f, $c, (New-Object Text.UTF8Encoding($false)))
+```
+
+3. Перезапусти Pear Desktop
+
+> Команда заменяет `CHANGEME` на твою base64-строку и сама исправляет
+> `image/jpeg` ↔ `image/png`. Если картинка большая (> ~2 МБ) — сожми её,
+> иначе тема будет грузиться медленно.
 
 ## Что перекрашено
 

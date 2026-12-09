@@ -520,13 +520,13 @@ ytmusic-app,
 ytmusic-app-layout {
     background-image:
         linear-gradient(rgba(10, 18, 32, 0.6), rgba(10, 18, 32, 0.6)),
-        url("https://example.com/miku-wallpaper.jpg") !important;
+        url("https://i.pinimg.com/originals/67/30/f6/6730f621bb2ad8815994288eee21a9f9.jpg?nii=t") !important;
     background-size: cover !important;
     background-position: center !important;
     background-attachment: fixed !important;
     background-repeat: no-repeat !important;
 }
---- конец варианта A --- */
+/*--- конец варианта A --- */ /*
 
 
 /* --- Вариант B: картинка base64, работает офлайн (раскомментируй этот блок).
@@ -545,4 +545,4 @@ ytmusic-app-layout {
     background-attachment: fixed !important;
     background-repeat: no-repeat !important;
 }
---- конец варианта B --- */
+/*--- конец варианта B --- */
