@@ -491,18 +491,15 @@ yt-page-navigation-progress {
 
 /*
  * Опционально: подключить шрифт в стиле Мiku.
- * Раскомментируй и подставь название установленного шрифта:
- *
- * * {
+ * Раскомментируй этот блок и подставь название установленного шрифта:
+ */
+
+/*
+* {
  *     font-family: "Mikoshima" !important;
  * }
- *
- * Также можно поменять фон всего окна на картинку с Мiku (base64 или ссылка):
- *
- * ytmusic-app-layout {
- *     background-image: url("https://example.com/miku-wallpaper.png") !important;
- *     background-size: cover !important;
- *     background-attachment: fixed !important;
+ */
+
 
 /* ============================================================
  *  ФОНОВАЯ КАРТИНКА (опционально)
@@ -513,23 +510,39 @@ yt-page-navigation-progress {
  *    1) любую ссылку https://  ...  или
  *    2) base64, вставленный прямо в CSS.
  *
- *  Вариант A — картинка по ссылке:
- *
- *  ytmusic-app,
- *  ytmusic-app-layout {
- *      background-image:
- *          linear-gradient(rgba(10, 18, 32, 0.6), rgba(10, 18, 32, 0.6)),
- *          url("https://example.com/miku-wallpaper.jpg") !important;
- *      background-size: cover !important;
- *      background-position: center !important;
- *      background-attachment: fixed !important;
- *      background-repeat: no-repeat !important;
- *  }
- *
- *  Вариант B — картинка base64 (надёжный, работает офлайн):
- *  в PowerShell:
- *    $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\путь\miku.jpg"))
- *  затем подставь результат вместо CHANGEME в строку ниже:
- *
- *      url("data:image/jpeg;base64,CHANGEME")
+ *  Ниже ДВА отдельных закомментированных блока. Раскомментируй
+ *  (убери слэши со звёздочками по краям) только ОДИН — нужный тебе.
  * ============================================================ */
+
+
+/* --- Вариант A: картинка по ссылке (раскомментируй этот блок) ---
+ytmusic-app,
+ytmusic-app-layout {
+    background-image:
+        linear-gradient(rgba(10, 18, 32, 0.6), rgba(10, 18, 32, 0.6)),
+        url("https://example.com/miku-wallpaper.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+}
+--- конец варианта A --- */
+
+
+/* --- Вариант B: картинка base64, работает офлайн (раскомментируй этот блок).
+       В PowerShell получи строку:
+         $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\путь\miku.jpg"))
+       и подставь её вместо CHANGEME:
+         url("data:image/jpeg;base64,CHANGEME")   (для PNG — image/png)
+---
+ytmusic-app,
+ytmusic-app-layout {
+    background-image:
+        linear-gradient(rgba(10, 18, 32, 0.6), rgba(10, 18, 32, 0.6)),
+        url("data:image/jpeg;base64,CHANGEME") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+}
+--- конец варианта B --- */
