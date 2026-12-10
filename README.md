@@ -2,6 +2,12 @@
 
 🩵 Тёмная бирюзовая CSS-тема YouTube Music в стиле **Хатсуне Мику** для кастомного клиента [Pear Desktop](https://github.com/pear-devs/pear-desktop) (форк YouTube Music Desktop).
 
+## 📸 Превью
+
+Так выглядит тема в Pear Desktop:
+
+![Hatsune Miku theme preview](screenshots/preview.jpg)
+
 ## Установка
 
 1. Открой **Pear Desktop**
